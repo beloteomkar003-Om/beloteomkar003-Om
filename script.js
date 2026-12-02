@@ -8,24 +8,44 @@ document.addEventListener("DOMContentLoaded", () => {
     const currentYear = document.getElementById("current-year");
     const header = document.querySelector(".site-header");
 
-    // 1. Automatically update copyright year
+    const emailEnquiryButton =
+        document.getElementById("email-enquiry-button");
+
+    const emailEnquiryForm =
+        document.getElementById("email-enquiry-form");
+
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const scrollBehavior = reduceMotion ? "auto" : "smooth";
+
+    // 1. Copyright year
+
     if (currentYear) {
         currentYear.textContent = new Date().getFullYear();
     }
 
-    // 2. Website Preloader
+    // 2. Preloader
+
     const hidePreloader = () => {
-        if (preloader) preloader.classList.add("hide");
+        if (preloader) {
+            preloader.classList.add("hidden");
+        }
     };
 
     if (document.readyState === "complete") {
         hidePreloader();
     } else {
-        window.addEventListener("load", hidePreloader, { once: true });
+        window.addEventListener("load", hidePreloader, {
+            once: true
+        });
+
         window.setTimeout(hidePreloader, 3500);
     }
 
-    // 3. Mobile Navigation
+    // 3. Mobile navigation
+
     const closeMenu = () => {
         if (!menuToggle || !navLinks) return;
 
@@ -43,7 +63,10 @@ document.addEventListener("DOMContentLoaded", () => {
             const isOpen =
                 menuToggle.getAttribute("aria-expanded") !== "true";
 
-            menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
 
             menuToggle.setAttribute(
                 "aria-label",
@@ -55,40 +78,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
         });
 
-        // Close menu after clicking a navigation link
         navLinks.querySelectorAll('a[href^="#"]').forEach(link => {
             link.addEventListener("click", closeMenu);
         });
 
-        // Close menu when clicking outside
         document.addEventListener("click", event => {
 
-            const clickedInsideMenu = navLinks.contains(event.target);
-            const clickedToggle = menuToggle.contains(event.target);
+            const insideMenu = navLinks.contains(event.target);
+            const insideToggle = menuToggle.contains(event.target);
 
-            if (!clickedInsideMenu && !clickedToggle) {
+            if (!insideMenu && !insideToggle) {
                 closeMenu();
             }
 
         });
 
-        // Close menu using Escape key
         document.addEventListener("keydown", event => {
+
             if (event.key === "Escape") {
                 closeMenu();
             }
+
         });
 
-        // Reset menu when switching to desktop
         window.addEventListener("resize", () => {
+
             if (window.innerWidth > 700) {
                 closeMenu();
             }
+
         });
 
     }
 
-    // 4. Smooth Scrolling
+    // 4. Smooth scrolling
+
     document.querySelectorAll('a[href^="#"]').forEach(link => {
 
         link.addEventListener("click", event => {
@@ -103,7 +127,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             event.preventDefault();
 
-            const headerHeight = header ? header.offsetHeight : 0;
+            const headerHeight = header
+                ? header.offsetHeight
+                : 0;
 
             const targetTop =
                 target.getBoundingClientRect().top +
@@ -112,21 +138,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
             window.scrollTo({
                 top: Math.max(0, targetTop),
-                behavior: window.matchMedia(
-                    "(prefers-reduced-motion: reduce)"
-                ).matches ? "auto" : "smooth"
+                behavior: scrollBehavior
             });
 
-            // Update URL without sudden jumping
-            if (window.history && window.history.pushState) {
-                window.history.pushState(null, "", href);
-            }
+            history.pushState(null, "", href);
 
         });
 
     });
 
-    // 5. Back to Top Button
+    // 5. Back to top and header effect
+
     const updateScrollUI = () => {
 
         const shouldShow = window.scrollY > 350;
@@ -144,12 +166,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
-        // Header scroll effect
         if (header) {
+
             header.classList.toggle(
                 "is-scrolled",
                 window.scrollY > 10
             );
+
         }
 
     };
@@ -166,23 +189,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
             window.scrollTo({
                 top: 0,
-                behavior: window.matchMedia(
-                    "(prefers-reduced-motion: reduce)"
-                ).matches ? "auto" : "smooth"
+                behavior: scrollBehavior
             });
 
         });
 
     }
 
-    // 6. Scroll Reveal Animation
+    // 6. Scroll reveal animation
+
     const revealElements = document.querySelectorAll(
         ".about-heading, .about-copy, .stat-card, .skill-card, .project-card, .contact-panel"
     );
-
-    const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
 
     if ("IntersectionObserver" in window && !reduceMotion) {
 
@@ -196,8 +214,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 entries.forEach(entry => {
 
                     if (entry.isIntersecting) {
+
                         entry.target.classList.add("is-visible");
+
                         observer.unobserve(entry.target);
+
                     }
 
                 });
@@ -215,7 +236,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    // 7. Active Navigation Link
+    // 7. Active navigation link
+
     const sections = document.querySelectorAll(
         "main section[id]"
     );
@@ -261,37 +283,50 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    // 8. Welcome Message
+    // 8. Email enquiry form
+
+    if (emailEnquiryButton && emailEnquiryForm) {
+
+        emailEnquiryButton.addEventListener("click", () => {
+
+            const isOpening = emailEnquiryForm.hidden;
+
+            emailEnquiryForm.hidden = !isOpening;
+
+            emailEnquiryButton.setAttribute(
+                "aria-expanded",
+                String(isOpening)
+            );
+
+            emailEnquiryButton.setAttribute(
+                "aria-label",
+                isOpening ? "Close email enquiry form" : "Open email enquiry form"
+            );
+
+            if (isOpening) {
+
+                emailEnquiryForm.scrollIntoView({
+                    behavior: scrollBehavior,
+                    block: "start"
+                });
+
+                const firstInput =
+                    emailEnquiryForm.querySelector("input:not([type='hidden']):not([name='_honey'])");
+
+                if (firstInput) {
+                    firstInput.focus({ preventScroll: true });
+                }
+
+            } else {
+                emailEnquiryButton.focus();
+            }
+
+        });
+
+    }
+
+    // 9. Welcome message
+
     console.log("Welcome to Om's Portfolio!");
 
 });
-
-
-// 9. EMAIL ENQUIRY FORM TOGGLE
-
-const emailEnquiryButton = document.getElementById("email-enquiry-button");
-const emailEnquiryForm = document.getElementById("email-enquiry-form");
-
-if (emailEnquiryButton && emailEnquiryForm) {
-
-    emailEnquiryButton.addEventListener("click", () => {
-
-        const isHidden = emailEnquiryForm.hidden;
-
-        emailEnquiryForm.hidden = !isHidden;
-
-        emailEnquiryButton.setAttribute(
-            "aria-expanded",
-            String(isHidden)
-        );
-
-        if (isHidden) {
-            emailEnquiryForm.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
-        }
-
-    });
-
-}
