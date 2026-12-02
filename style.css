@@ -1220,319 +1220,69 @@ button:focus-visible {
     .nav-link::after {
         display: none;
     }
-
-    .hero {
-        min-height: auto;
-        padding: 70px 0 85px;
-    }
-
-    .hero-layout {
-        grid-template-columns: 1fr;
-        gap: 42px;
-    }
-
-    .hero-content {
-        text-align: center;
-    }
-
-    .eyebrow {
-        justify-content: center;
-    }
-
-    .hero h1 {
-        margin-inline: auto;
-        font-size: clamp(42px, 10vw, 58px);
-        letter-spacing: -2px;
-    }
-
-    .hero-description {
-        margin-inline: auto;
-        font-size: 15px;
-    }
-
-    .hero-actions {
-        justify-content: center;
-    }
-
-    .hero-note {
-        justify-content: center;
-        margin-top: 30px;
-    }
-
-    .hero-visual {
-        min-height: 350px;
-    }
-
-    .profile-card {
-        width: min(82%, 350px);
-    }
-
-    .profile-monogram {
-        font-size: 85px;
-    }
-
-    .orbit-one {
-        width: 330px;
-        height: 330px;
-    }
-
-    .orbit-two {
-        width: 385px;
-        height: 385px;
-    }
-
-    .chip-code {
-        right: 3%;
-    }
-
-    .chip-star {
-        left: 3%;
-    }
-
-    .about-layout {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-
-    .about-heading {
-        position: static;
-    }
-
-    .about-copy h3 {
-        font-size: 21px;
-    }
-
-    .stats-grid {
-        margin-top: 40px;
-        gap: 10px;
-    }
-
-    .stat-card {
-        padding: 19px 14px;
-    }
-
-    .stat-number {
-        font-size: 29px;
-    }
-
-    .stat-card p {
-        font-size: 11px;
-    }
-
-    .projects-heading-row {
-        align-items: start;
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    .projects-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .project-image {
-        height: 230px;
-    }
-
-    .project-info>p {
-        min-height: 0;
-    }
-
-    .contact-panel {
-        padding: 60px 22px;
-    }
-
-    .contact-panel h2 {
-        font-size: 43px;
-    }
-
-    .contact-decoration {
-        right: -8%;
-        font-size: 190px;
-    }
-
-    .footer-main {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 32px 22px;
-    }
-
-    .footer-brand {
-        grid-column: 1 / -1;
-    }
-
-    .footer-column:last-child {
-        grid-column: auto;
-    }
-}
-
-/* Small phones */
-@media (max-width: 420px) {
-    .container {
-        width: calc(100% - 32px);
-    }
-
-    .hero h1 {
-        font-size: 40px;
-    }
-
-    .hero-actions {
-        flex-direction: column;
-    }
-
-    .hero-actions .button {
-        width: 100%;
-    }
-
-    .hero-visual {
-        min-height: 315px;
-    }
-
-    .profile-card {
-        width: 86%;
-        padding-inline: 17px;
-    }
-
-    .profile-monogram {
-        font-size: 75px;
-    }
-
-    .orbit-one {
-        width: 285px;
-        height: 285px;
-    }
-
-    .orbit-two {
-        width: 330px;
-        height: 330px;
-    }
-
-    .stats-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .stat-card {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 15px;
-    }
-
-    .stat-card p {
-        margin-top: 0;
-        text-align: right;
-    }
-
-    .skills-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .skill-card {
-        min-height: auto;
-    }
-
-    .skill-card p {
-        min-height: 0;
-    }
-
-    .project-image {
-        height: 195px;
-    }
-
-    .footer-bottom {
-        align-items: flex-start;
-        flex-direction: column;
-        justify-content: center;
-        padding: 17px 0;
-        gap: 7px;
-    }
-
-    .back-to-top {
-        right: 16px;
-        bottom: 16px;
-        width: 42px;
-        height: 42px;
-    }
-}
-
-/* Respect visitors who prefer less motion */
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-    }
-
-    .js-reveal {
-        opacity: 1;
-        transform: none;
-    }
 }
 
 
-/* CONTACT ACTION BUTTONS */
-
-.contact-actions {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 30px;
-}
-
-.email-enquiry-button {
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--purple);
-    cursor: pointer;
-    font: inherit;
-}
-
-.email-enquiry-button:hover {
-    background: var(--purple);
-    color: white;
-}
-
-/* EMAIL FORM */
+/* =====================================
+   EMAIL ENQUIRY FORM — NEW DESIGN
+===================================== */
 
 .email-form-wrapper {
-    max-width: 650px;
+    position: relative;
+    width: 100%;
+    max-width: 720px;
     margin: 35px auto 0;
-    padding: 25px;
-    background: var(--bg-soft);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    padding: 35px;
+    border: 1px solid rgba(192, 132, 252, 0.22);
+    border-radius: 20px;
+    background: linear-gradient(
+        145deg,
+        rgba(35, 25, 54, 0.96),
+        rgba(17, 16, 29, 0.98)
+    );
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.3);
     text-align: left;
+    animation: enquiryAppear 0.35s ease;
 }
 
 .email-form-wrapper[hidden] {
-    display: none;
+    display: none !important;
 }
 
 .email-form-wrapper h3 {
-    color: var(--text);
+    margin-bottom: 28px;
+    color: #fff;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 27px;
     text-align: center;
-    margin-bottom: 20px;
+}
+
+.email-form-wrapper h3::after {
+    content: "";
+    display: block;
+    width: 45px;
+    height: 3px;
+    margin: 12px auto 0;
+    border-radius: 5px;
+    background: var(--purple);
 }
 
 .contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
 }
 
 .form-group {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 9px;
+    min-width: 0;
 }
 
 .form-group label {
-    color: var(--text);
-    font-size: 14px;
+    color: #e5d8f5;
+    font-size: 13px;
     font-weight: 600;
 }
 
@@ -1540,36 +1290,87 @@ button:focus-visible {
 .form-group select,
 .form-group textarea {
     width: 100%;
-    padding: 14px;
-    background: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--border);
+    min-height: 49px;
+    padding: 13px 15px;
+    border: 1px solid rgba(192, 132, 252, 0.2);
     border-radius: 10px;
-    font: inherit;
     outline: none;
+    background: rgba(8, 8, 18, 0.65);
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #777084;
 }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-    border-color: var(--purple);
+    border-color: var(--purple-light);
+    background: rgba(12, 10, 25, 0.95);
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.13);
+}
+
+.form-group select {
+    color-scheme: dark;
+    cursor: pointer;
 }
 
 .form-group textarea {
+    min-height: 130px;
     resize: vertical;
 }
 
+.form-group:has(textarea),
+.contact-form > button {
+    grid-column: 1 / -1;
+}
+
+.contact-form .contact-button {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 3px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* Form animation */
+@keyframes enquiryAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile layout */
 @media (max-width: 600px) {
-    .contact-actions {
-        flex-direction: column;
-    }
-
-    .contact-actions .button {
-        width: 100%;
-        justify-content: center;
-    }
-
     .email-form-wrapper {
-        padding: 18px;
+        padding: 25px 18px;
+        margin-top: 25px;
+    }
+
+    .email-form-wrapper h3 {
+        font-size: 23px;
+    }
+
+    .contact-form {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .form-group:has(textarea),
+    .contact-form > button {
+        grid-column: 1;
     }
 }
