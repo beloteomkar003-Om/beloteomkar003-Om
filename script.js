@@ -8,29 +8,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const currentYear = document.getElementById("current-year");
     const header = document.querySelector(".site-header");
 
-
     // 1. Automatically update copyright year
     if (currentYear) {
         currentYear.textContent = new Date().getFullYear();
     }
 
-
     // 2. Website Preloader
     const hidePreloader = () => {
-        if (preloader) {
-            preloader.classList.add("hide");
-        }
+        if (preloader) preloader.classList.add("hide");
     };
 
     if (document.readyState === "complete") {
         hidePreloader();
     } else {
         window.addEventListener("load", hidePreloader, { once: true });
-
-        // Fallback if loading takes too long
         window.setTimeout(hidePreloader, 3500);
     }
-
 
     // 3. Mobile Navigation
     const closeMenu = () => {
@@ -58,22 +51,17 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             navLinks.classList.toggle("active", isOpen);
-
             document.body.classList.toggle("menu-open", isOpen);
 
         });
 
-
         // Close menu after clicking a navigation link
         navLinks.querySelectorAll('a[href^="#"]').forEach(link => {
-
             link.addEventListener("click", closeMenu);
-
         });
 
-
         // Close menu when clicking outside
-        document.addEventListener("click", (event) => {
+        document.addEventListener("click", event => {
 
             const clickedInsideMenu = navLinks.contains(event.target);
             const clickedToggle = menuToggle.contains(event.target);
@@ -84,33 +72,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
         });
 
-
         // Close menu using Escape key
-        document.addEventListener("keydown", (event) => {
-
+        document.addEventListener("keydown", event => {
             if (event.key === "Escape") {
                 closeMenu();
             }
-
         });
-
 
         // Reset menu when switching to desktop
         window.addEventListener("resize", () => {
-
             if (window.innerWidth > 700) {
                 closeMenu();
             }
-
         });
 
     }
 
-
     // 4. Smooth Scrolling
     document.querySelectorAll('a[href^="#"]').forEach(link => {
 
-        link.addEventListener("click", (event) => {
+        link.addEventListener("click", event => {
 
             const href = link.getAttribute("href");
 
@@ -136,18 +117,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 ).matches ? "auto" : "smooth"
             });
 
-
             // Update URL without sudden jumping
             if (window.history && window.history.pushState) {
-
                 window.history.pushState(null, "", href);
-
             }
 
         });
 
     });
-
 
     // 5. Back to Top Button
     const updateScrollUI = () => {
@@ -167,15 +144,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
-
         // Header scroll effect
         if (header) {
-
             header.classList.toggle(
                 "is-scrolled",
                 window.scrollY > 10
             );
-
         }
 
     };
@@ -185,7 +159,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     updateScrollUI();
-
 
     if (backToTop) {
 
@@ -202,7 +175,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-
     // 6. Scroll Reveal Animation
     const revealElements = document.querySelectorAll(
         ".about-heading, .about-copy, .stat-card, .skill-card, .project-card, .contact-panel"
@@ -212,15 +184,11 @@ document.addEventListener("DOMContentLoaded", () => {
         "(prefers-reduced-motion: reduce)"
     ).matches;
 
-
     if ("IntersectionObserver" in window && !reduceMotion) {
 
         revealElements.forEach(element => {
-
             element.classList.add("js-reveal");
-
         });
-
 
         const revealObserver = new IntersectionObserver(
             (entries, observer) => {
@@ -228,11 +196,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 entries.forEach(entry => {
 
                     if (entry.isIntersecting) {
-
                         entry.target.classList.add("is-visible");
-
                         observer.unobserve(entry.target);
-
                     }
 
                 });
@@ -244,15 +209,11 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         );
 
-
         revealElements.forEach(element => {
-
             revealObserver.observe(element);
-
         });
 
     }
-
 
     // 7. Active Navigation Link
     const sections = document.querySelectorAll(
@@ -262,7 +223,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if ("IntersectionObserver" in window && sections.length) {
 
         const sectionObserver = new IntersectionObserver(
-            (entries) => {
+            entries => {
 
                 entries.forEach(entry => {
 
@@ -278,16 +239,9 @@ document.addEventListener("DOMContentLoaded", () => {
                         link.classList.toggle("active", isActive);
 
                         if (isActive) {
-
-                            link.setAttribute(
-                                "aria-current",
-                                "location"
-                            );
-
+                            link.setAttribute("aria-current", "location");
                         } else {
-
                             link.removeAttribute("aria-current");
-
                         }
 
                     });
@@ -301,15 +255,11 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         );
 
-
         sections.forEach(section => {
-
             sectionObserver.observe(section);
-
         });
 
     }
-
 
     // 8. Welcome Message
     console.log("Welcome to Om's Portfolio!");
@@ -317,17 +267,23 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-// EMAIL ENQUIRY FORM TOGGLE
+// 9. EMAIL ENQUIRY FORM TOGGLE
 
 const emailEnquiryButton = document.getElementById("email-enquiry-button");
 const emailEnquiryForm = document.getElementById("email-enquiry-form");
 
 if (emailEnquiryButton && emailEnquiryForm) {
+
     emailEnquiryButton.addEventListener("click", () => {
+
         const isHidden = emailEnquiryForm.hidden;
 
         emailEnquiryForm.hidden = !isHidden;
-        emailEnquiryButton.setAttribute("aria-expanded", String(isHidden));
+
+        emailEnquiryButton.setAttribute(
+            "aria-expanded",
+            String(isHidden)
+        );
 
         if (isHidden) {
             emailEnquiryForm.scrollIntoView({
@@ -335,5 +291,7 @@ if (emailEnquiryButton && emailEnquiryForm) {
                 block: "start"
             });
         }
+
     });
+
 }
